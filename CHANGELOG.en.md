@@ -1,3 +1,20 @@
+## [0.23] — 2026-11-22
+
+### New
+- **Save button in the snapshot section.** Snapshot times and "keep auto-snapshots" had no save
+  control of their own; users had to scroll to the schedule. The new button writes only those two
+  values (`/api/schedule` with `snaptimes`/`snapkeep`) and leaves restart, backup and warning times
+  untouched.
+- **The backup box is back** (0.22). The "Manage" tab lists world backups again (list, "Back up now",
+  restore, delete). The JavaScript functions existed, the HTML container was missing; the list loads
+  when the tab opens. A hint next to it points to instance snapshots for rolling back the server
+  version.
+
+### Changed
+- **New instances** get `OverrideOfficialDifficulty=10.0` (wild dinos up to level 300) and
+  `bServerRCONOutputTribeLogs`/`bServerGameLogIncludeTribeLogs` (tribe logs to RCON/gamelog, required
+  for tame/claim quests).
+
 ## [0.21] — 2026-11-16
 
 ### New

@@ -126,7 +126,12 @@ class Instance:
                 "MaxPlayers": str(self.max_players),
                 "ServerPVE": "True",
                 "DifficultyOffset": "1.0",
+                # Max-Level der wilden Dinos: OverrideOfficialDifficulty x 30 = 300
+                "OverrideOfficialDifficulty": "10.0",
                 "ServerCrosshair": "True",
+                # Tribe-Log an RCON/Gamelog schicken - Grundlage fuer Tame-/Claim-Quests.
+                "bServerRCONOutputTribeLogs": "True",
+                "bServerGameLogIncludeTribeLogs": "True",
                 "ShowMapPlayerLocation": "True",
             },
             "SessionSettings": {

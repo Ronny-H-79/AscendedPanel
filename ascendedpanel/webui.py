@@ -1115,6 +1115,16 @@ INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
       <span class="meta" id="cfgmsg"></span></div>
   </section>
 
+  <section class="tab tab-server"><h2 data-t="bk.title">Backups</h2>
+    <div class="meta">Welt, Spieler und Configs als Archiv (tar.gz). Holt eine beschaedigte Welt zurueck.
+      Fuer einen Ruecksprung auf die alte Serverversion sind die Instanz-Snapshots darunter zustaendig.</div>
+    <div id="backups" style="margin-top:10px">&hellip;</div>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" onclick="makeBackup()" data-t="bk.now">Jetzt sichern</button>
+      <span class="meta" id="bkmsg"></span>
+    </div>
+  </section>
+
   <section class="tab tab-server"><h2 data-t="snap.title">Instanz-Snapshot (Rollback)</h2>
     <div class="meta" data-t="snap.hint_text">Komplette Kopie der Serverdateien inklusive Mods – für den Fall, dass ein ARK-Update
       die Installation zerschießt. Ein Welt-Backup hilft dort nicht, weil SteamCMD immer die neue
@@ -1130,6 +1140,10 @@ INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
     <div class="setrow" style="margin-top:10px"><label><b data-t="snap.keep">Auto-Snapshots behalten</b>
       <small data-t="snap.keep_hint">hint</small></label>
       <input id="snapKeep" type="number" min="1" max="40" placeholder="3"></div>
+    <div class="row" style="margin-top:10px">
+      <button onclick="saveSnap()" data-t="common.save">Speichern</button>
+      <span class="meta" id="snapmsg2"></span>
+    </div>
   </section>
 
   <section class="tab tab-server"><h2 data-t="notify.title">Benachrichtigungen (Discord)</h2>
@@ -1568,6 +1582,7 @@ function showTab(name, btn){
   if(btn) btn.classList.add('on');
   try{ localStorage.setItem('AscendedPanel.tab', name); if(history.replaceState) history.replaceState(null,'','#'+name); }catch(e){}
   if(name==='files'){ try{ dateien(DATEI_PFAD); renderSftp(); }catch(e){} }
+  if(name==='server'){ try{ loadBackups(); }catch(e){} }
   if(name==='overview'){ const l=document.getElementById('log');
     if(l){ requestAnimationFrame(()=>{ l.scrollTop=l.scrollHeight; }); } }
 }
@@ -2063,6 +2078,13 @@ async function saveSchedule(){
     snapkeep:(document.getElementById('snapKeep')||{}).value||'',
     snaptimes:(document.getElementById('snapTimes')||{}).value||''});
   document.getElementById('schedmsg').textContent=await api('/api/schedule?'+p.toString(),{method:'POST'});
+}
+async function saveSnap(){
+  const p=new URLSearchParams({snaptimes:(document.getElementById('snapTimes')||{}).value||'',
+    snapkeep:(document.getElementById('snapKeep')||{}).value||''});
+  const m=document.getElementById('snapmsg2'); if(m) m.textContent='…';
+  const r=await api('/api/schedule?'+p.toString(),{method:'POST'});
+  if(m) m.textContent=r;
 }
 async function pa(sid,action){ const pname=(window.PNAMES||{})[sid]||'';
   if(!confirm(action+' für '+(pname||sid)+'?'))return;

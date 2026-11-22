@@ -1,3 +1,20 @@
+## [0.23] — 2026-11-22
+
+### Neu
+- **Speichern-Knopf im Snapshot-Bereich.** Snapshot-Uhrzeiten und „Auto-Snapshots behalten" hatten
+  kein eigenes Speichern; man musste zum Zeitplan scrollen. Ein eigener Knopf schreibt jetzt nur diese
+  beiden Werte (`/api/schedule` mit `snaptimes`/`snapkeep`) und laesst Neustart-, Backup- und
+  Vorwarnzeiten unangetastet.
+- **Backup-Box ist zurueck** (0.22). Im Tab „Verwaltung" stehen wieder Welt-Backups (Liste, „Jetzt
+  sichern", Einspielen, Loeschen). Die JavaScript-Funktionen waren vorhanden, das HTML-Geruest fehlte;
+  die Liste laedt jetzt beim Wechsel auf „Verwaltung". Ein Hinweis daneben nennt die
+  Instanz-Snapshots als Weg fuer einen Ruecksprung auf die alte Serverversion.
+
+### Geaendert
+- **Neue Instanzen** bekommen `OverrideOfficialDifficulty=10.0` (wilde Dinos bis Level 300) und
+  `bServerRCONOutputTribeLogs`/`bServerGameLogIncludeTribeLogs` (Tribe-Logs an RCON/Gamelog,
+  Voraussetzung fuer Tame-/Claim-Quests).
+
 ## [0.21] — 2026-11-16
 
 ### Neu
