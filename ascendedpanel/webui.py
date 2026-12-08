@@ -32,7 +32,7 @@ from .rcon import RconClient
 # --- Hintergrundbild (eigenes Bild statt/an Stelle der animierten Grafik) ---
 UI_CFG = os.path.join(CONF_DIR, "ui.json")
 BG_DIR = os.path.join(CONF_DIR, "bg")
-BG_MAX = 6 * 1024 * 1024
+BG_MAX = 12 * 1024 * 1024
 
 
 def _bg_datei():
@@ -291,9 +291,24 @@ function bgVerkleinern(datei,breite=1920,quali=0.85){
 }
 async function bgHochladen(datei){
   if(!datei) return;
-  const msg=document.getElementById('bgMsg'); if(msg) msg.textContent='laedt ...';
+  const msg=document.getElementById('bgMsg'); if(msg) msg.textContent='Bild wird verarbeitet ...';
+  let data='';
   try{
-    const data=await bgVerkleinern(datei);
+    data=await bgVerkleinern(datei);
+  }catch(e){
+    // Manche Formate (4K-WebP aus Wallpaper-Seiten) kann der Browser nicht zeichnen.
+    if(datei.size <= 12*1024*1024){
+      data=await new Promise((ok,fehler)=>{const r=new FileReader();
+        r.onload=()=>ok(String(r.result)); r.onerror=()=>fehler(new Error('Datei nicht lesbar'));
+        r.readAsDataURL(datei);});
+      if(msg) msg.textContent='Wird unveraendert hochgeladen ('+Math.round(datei.size/1024)+' KB) ...';
+    }else{
+      if(msg) msg.textContent='Bild nicht lesbar und zu gross ('+Math.round(datei.size/1048576)+' MB)';
+      return;
+    }
+  }
+  try{
+    const _ungenutzt = 0;
     const c=JSON.parse(await api('/api/ui/bg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})}));
     bgAnwenden(c); if(msg) msg.textContent='gesetzt'; toast('Hintergrund gesetzt.');
   }catch(e){ if(msg) msg.textContent=''; toast(String(e.message||e)); }
@@ -308,7 +323,9 @@ async function bgRemove(){
     toast('Original wiederhergestellt.');
   }catch(e){ toast(String(e.message||e)); }
 }
-window.addEventListener('load',()=>{
+/* Nicht auf window.load warten: ein haengendes Bild auf der Seite verzoegert das
+   Ereignis, dann wirken die Knoepfe nicht. */
+function bgStart(){
   bgInit();
   document.addEventListener('change',e=>{ if(e.target&&e.target.id==='bgFile') bgHochladen(e.target.files[0]); });
   let t=null;
@@ -319,7 +336,8 @@ window.addEventListener('load',()=>{
     clearTimeout(t);
     t=setTimeout(()=>{ api('/api/ui/dim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({abdunkeln:w})}).catch(()=>{}); },400);
   });
-});"""
+}
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',bgStart); } else { bgStart(); }"""
 
 SHARED_CSS = """
 :root{--bg:#06090e;--fg:#c8f0e0;--dim:#4e6b64;--acc:#25e6a4;--warn:#ffb454;--err:#ff5f6d}
