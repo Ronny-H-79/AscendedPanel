@@ -1,3 +1,17 @@
+## [0.45] - 2026-12-08
+
+### Changed
+- Instance page: every tab (Overview, Settings, Mods, Files, Administration) runs in a single column
+  across the row, capped at 1180 px. The 340 px grid used to squeeze Settings and the INI editor into
+  452 px; uncapped, labels and fields would sit far apart on a 1920 px window. The dashboard keeps
+  its card grid.
+- Settings: a form row is limited to 820 px, so the field sits next to its label instead of at the
+  edge. The mobile view stays single-column.
+
+### Fixed
+- File list: the action icons live in their own `inline-flex` strip and the cell stays a real table
+  cell, so they can no longer stack when the column gets narrow.
+
 ## [0.44] - 2026-11-26
 
 - Line numbers now form a column to the left of the text. The first attempt rendered them as a row of

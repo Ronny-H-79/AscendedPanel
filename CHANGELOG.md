@@ -1,3 +1,18 @@
+## [0.45] - 2026-12-08
+
+### Geändert
+- Instanz-Seite: alle Tabs (Uebersicht, Einstellungen, Mods, Dateien, Verwaltung) laufen in einer
+  Spalte ueber die ganze Zeile, begrenzt auf 1180 px. Vorher quetschte das 340-px-Raster die
+  Einstellungen und den INI-Editor auf 452 px; ohne Begrenzung waeren auf 1920 px Beschriftung und
+  Feld meterweit auseinander gelaufen. Das Dashboard behaelt sein Kartenraster.
+- Einstellungen: eine Formularzeile ist auf 820 px begrenzt, das Feld steht neben der Beschriftung
+  statt am Rand. Am Handy bleibt es eine Spalte.
+
+### Behoben
+- Datei-Liste: die Aktions-Symbole sitzen in einem eigenen `inline-flex`-Streifen, die Zelle bleibt
+  eine echte Tabellenzelle. Damit koennen sie nicht mehr untereinander stapeln, wenn die Spalte
+  schmal wird.
+
 ## [0.44] - 2026-11-26
 
 - Zeilennummern stehen jetzt als eigene Spalte links neben dem Text. Beim ersten Anlauf wurden sie
