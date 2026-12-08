@@ -1,3 +1,10 @@
+## [0.47] - 2026-12-08
+
+### Changed
+- Dashboard: all instance cards are the same width (one grid column, about 360 px at 1920 px).
+  Running servers used to span two of five columns and looked huge; at 1920 px five cards now fit
+  per row instead of three.
+
 ## [0.46] - 2026-12-08
 
 ### Changed

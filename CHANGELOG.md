@@ -1,3 +1,10 @@
+## [0.47] - 2026-12-08
+
+### Geändert
+- Startseite: alle Instanzkarten sind gleich breit (eine Rasterspalte, bei 1920 px rund 360 px).
+  Laufende Server waren doppelt breit (2 von 5 Spalten) und wirkten dadurch riesig; auf 1920 px
+  stehen jetzt fuenf Karten pro Zeile statt drei.
+
 ## [0.46] - 2026-12-08
 
 ### Geändert
