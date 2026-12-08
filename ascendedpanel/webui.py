@@ -367,14 +367,6 @@ a{color:var(--acc);text-decoration:none}
 .badge.off{border-color:var(--err);color:var(--err)}
 .badge.warn{border-color:var(--warn);color:var(--warn)}
 main{padding:22px 24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
-/* Instanz-Seite (body[data-game]): eine Spalte, Karten ueber die ganze Zeile, aber auf
-   1180 px begrenzt. Das Dashboard behaelt sein auto-fit-Raster. Die alten 340-px-Spalten
-   quetschten Einstellungen und INI-Editor auf 452 px; ohne Begrenzung liefen auf 1920 px
-   Beschriftung und Eingabefeld meterweit auseinander. */
-body[data-game] main{grid-template-columns:minmax(0,1fr);align-items:start;max-width:1180px}
-body[data-game] main > section{grid-column:1/-1;min-width:0;max-width:none}
-/* Formularzeilen bleiben zusammen: Beschriftung links, Feld daneben statt am Rand */
-body[data-game] .setrow{max-width:820px;grid-template-columns:minmax(0,1fr) minmax(200px,280px)}
 section{border:1px solid #16302a;border-radius:5px;padding:14px 16px;background:rgba(11,17,22,.88)}
 h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
 button{background:#0f1a1f;color:var(--fg);border:1px solid #22453c;border-radius:3px;padding:6px 11px;
@@ -410,8 +402,6 @@ button.danger:hover{border-color:var(--err);color:var(--err)}
   border:1px solid rgba(37,230,164,.28);border-radius:8px;padding:12px;resize:none}
 .frow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .frow a{text-decoration:none}
-/* Aktions-Streifen in der Dateiliste: eine Zeile, rechtsbuendig, ohne Umbruch */
-.fakt-icons{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
 /* Aktions-Kaestchen in der Dateiliste: eigene Felder statt nackter Symbole */
 a.fa{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
   border:1px solid rgba(37,230,164,.25);border-radius:6px;background:rgba(37,230,164,.05);
@@ -643,8 +633,7 @@ MOBILE_CSS = """
   .cards{grid-template-columns:1fr;padding:10px;gap:10px}
   .card{padding:12px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  /* Handy: eine Spalte (hebt die Instanz-Regel fuer breite Formularfelder aus) */
-  body[data-game] .setrow,.setrow{grid-template-columns:1fr;gap:4px}
+  .setrow{grid-template-columns:1fr;gap:4px}
   .setrow input,.setrow select{width:100%}
   .kv{grid-template-columns:1fr;gap:0}
   .kv span:nth-child(odd){margin-top:7px;font-size:11px}
@@ -1260,7 +1249,7 @@ document.addEventListener('click', function(ev){
 
 INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>AscendedPanel · __NAME__</title>
-<style>""" + SHARED_CSS + MOBILE_CSS + """</style><script>""" + SHARED_JS + """</script></head><body data-game="ark">
+<style>""" + SHARED_CSS + MOBILE_CSS + """</style><script>""" + SHARED_JS + """</script></head><body>
 <canvas id="bg"></canvas>
 <div id="bgimg"></div><div id="bgdim"></div>
 <div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()">
@@ -1708,7 +1697,7 @@ async function dateien(pfad){
       <td class="fname" style="padding:5px 8px">${name}</td>
       <td class="fsize" style="padding:5px 8px;text-align:right;white-space:nowrap;opacity:.8">${e.ordner?'':dGroesse(e.groesse)}</td>
       <td class="fdate" style="padding:5px 8px;white-space:nowrap;opacity:.6">${datum}</td>
-      <td class="fakt" style="padding:5px 8px;white-space:nowrap"><span class="fakt-icons">${aktionen}</span></td></tr>`;
+      <td class="fakt frow" style="padding:5px 8px;white-space:nowrap">${aktionen}</td></tr>`;
   }).join('');
   document.getElementById('dateiListe').innerHTML = (d.eintraege||[]).length
     ? `<table style="width:100%;border-collapse:collapse;font-size:13px">${zeilen}</table>`

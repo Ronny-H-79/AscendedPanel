@@ -1,17 +1,9 @@
-## [0.45] - 2026-12-08
+## [0.46] - 2026-12-08
 
 ### Geändert
-- Instanz-Seite: alle Tabs (Uebersicht, Einstellungen, Mods, Dateien, Verwaltung) laufen in einer
-  Spalte ueber die ganze Zeile, begrenzt auf 1180 px. Vorher quetschte das 340-px-Raster die
-  Einstellungen und den INI-Editor auf 452 px; ohne Begrenzung waeren auf 1920 px Beschriftung und
-  Feld meterweit auseinander gelaufen. Das Dashboard behaelt sein Kartenraster.
-- Einstellungen: eine Formularzeile ist auf 820 px begrenzt, das Feld steht neben der Beschriftung
-  statt am Rand. Am Handy bleibt es eine Spalte.
-
-### Behoben
-- Datei-Liste: die Aktions-Symbole sitzen in einem eigenen `inline-flex`-Streifen, die Zelle bleibt
-  eine echte Tabellenzelle. Damit koennen sie nicht mehr untereinander stapeln, wenn die Spalte
-  schmal wird.
+- Instanz-Layout aus 0.45 zurueckgenommen: Uebersicht, Einstellungen, Mods und Verwaltung stehen
+  wieder im auto-fit-Kartenraster wie in 0.44. Eine Spalte ueber die ganze Breite wirkte bei den
+  ARK-Karten leer, weil deren Inhalt schmal ist. Datei-Aktionen und Handy-Ansicht bleiben wie in 0.44.
 
 ## [0.44] - 2026-11-26
 
