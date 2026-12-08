@@ -299,9 +299,13 @@ async function bgHochladen(datei){
   }catch(e){ if(msg) msg.textContent=''; toast(String(e.message||e)); }
 }
 async function bgRemove(){
-  try{ const c=JSON.parse(await api('/api/ui/bg/off',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}));
-    bgAnwenden(c); const msg=document.getElementById('bgMsg'); if(msg) msg.textContent='entfernt';
-    toast('Hintergrund entfernt.');
+  try{
+    const c=JSON.parse(await api('/api/ui/bg/off',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}));
+    bgAnwenden(c);
+    const r=document.getElementById('bgDimRange'); if(r) r.value=55;
+    const f=document.getElementById('bgFile'); if(f) f.value='';
+    const msg=document.getElementById('bgMsg'); if(msg) msg.textContent='Original aktiv';
+    toast('Original wiederhergestellt.');
   }catch(e){ toast(String(e.message||e)); }
 }
 window.addEventListener('load',()=>{
@@ -765,11 +769,11 @@ DASH = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
 
 <main>
   <section><h2>Hintergrund</h2>
-    <p class="meta">Eigenes Bild als Hintergrund. Ohne Bild bleibt die animierte Grafik.</p>
+    <p class="meta">Eigenes Bild als Hintergrund. „Original wiederherstellen“ nimmt das Bild weg und bringt die animierte Grafik zurück.</p>
     <div class="row" style="align-items:center;gap:10px">
       <input type="file" id="bgFile" accept="image/*">
       <label class="meta">Abdunkeln <input type="range" id="bgDimRange" min="0" max="95" value="55"></label>
-      <button onclick="bgRemove()">Hintergrund entfernen</button>
+      <button onclick="bgRemove()">Original wiederherstellen</button>
       <span class="meta" id="bgMsg"></span>
     </div>
   </section>
