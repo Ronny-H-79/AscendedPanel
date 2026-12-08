@@ -1,3 +1,9 @@
+## [0.45] - 2026-12-08
+
+### Geändert
+- Startseite: laufende Instanzkarten sind nicht mehr doppelt breit (734 px), sondern belegen eine
+  Rasterspalte wie alle anderen (bei 1920 px rund 360 px). Damit stehen fuenf Karten pro Zeile.
+
 ## [0.44] - 2026-11-26
 
 - Zeilennummern stehen jetzt als eigene Spalte links neben dem Text. Beim ersten Anlauf wurden sie

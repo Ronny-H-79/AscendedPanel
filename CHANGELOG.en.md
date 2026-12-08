@@ -1,3 +1,9 @@
+## [0.45] - 2026-12-08
+
+### Changed
+- Dashboard: running instance cards are no longer double width (734 px); they take one grid column
+  like the others (about 360 px at 1920 px). Five cards now fit per row.
+
 ## [0.44] - 2026-11-26
 
 - Line numbers now form a column to the left of the text. The first attempt rendered them as a row of
