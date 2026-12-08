@@ -1,3 +1,11 @@
+## [0.48] - 2026-12-08
+
+### Removed
+- The uploadable background image is gone again ("Background" card on the dashboard,
+  `GET /api/ui`, `GET /ui-bg`, `POST /api/ui/bg`, `POST /api/ui/dim`, dimming). It caused more
+  trouble than it was worth; the animated particle canvas is the only background again. Images
+  already stored under `<CONF_DIR>/bg/` are no longer read.
+
 ## [0.47] - 2026-12-08
 
 ### Changed

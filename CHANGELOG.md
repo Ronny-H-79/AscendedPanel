@@ -1,3 +1,11 @@
+## [0.48] - 2026-12-08
+
+### Entfernt
+- Das hochladbare Hintergrundbild ist wieder ausgebaut (Karte „Hintergrund" auf der Startseite,
+  `GET /api/ui`, `GET /ui-bg`, `POST /api/ui/bg`, `POST /api/ui/dim`, Abdunkelung). Die Funktion
+  machte mehr Aerger als Nutzen; die animierte Partikelgrafik ist wieder der einzige Hintergrund.
+  Bereits gespeicherte Bilder unter `<CONF_DIR>/bg/` werden nicht mehr gelesen.
+
 ## [0.47] - 2026-12-08
 
 ### Geändert
