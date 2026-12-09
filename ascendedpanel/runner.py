@@ -122,6 +122,16 @@ def _ports_free(inst: Instance) -> list[int]:
     return busy
 
 
+def _scope_belegt(unit: str) -> bool:
+    """Gibt es die systemd-Scope schon? (alte Scope aus einem frueheren Lauf)"""
+    try:
+        aus = subprocess.run(["systemctl", "--user", "show", "-p", "LoadState", "--value", unit],
+                             capture_output=True, text=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return aus not in ("", "not-found")
+
+
 def start(inst: Instance, wait: int = 0) -> int:
     if is_running(inst):
         raise RunnerError("laeuft bereits (PID %s)" % read_pid(inst))
@@ -159,6 +169,11 @@ def start(inst: Instance, wait: int = 0) -> int:
     launcher = list(argv)
     scope_unit = "AscendedPanel-%s.scope" % re.sub(r"[^A-Za-z0-9_.-]", "-", inst.name)
     if os.environ.get("NOAH_NO_SCOPE") != "1" and shutil.which("systemd-run"):
+        # Alte Scope mit gleichem Namen (z. B. nach einem Wine-Wechsel) laesst systemd-run
+        # scheitern; der Server liefe dann ohne Scope im Web-Dienst und stirbt bei dessen
+        # Neustart - das sah wie ein Spielabsturz aus. Deshalb eindeutig ausweichen.
+        if _scope_belegt(scope_unit):
+            scope_unit = scope_unit[:-len(".scope")] + "-%d.scope" % int(time.time())
         launcher = ["systemd-run", "--scope", "--collect", "--quiet",
                     "--unit", scope_unit] + argv
         if os.geteuid() != 0:

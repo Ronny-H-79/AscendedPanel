@@ -1,3 +1,11 @@
+## [0.52] - 2026-12-09
+
+### Fixed
+- Start failed on a stale systemd scope of the same name ("Unit … was already loaded"): the server
+  then ran without a scope inside the web service and was killed with every web restart - which
+  looked like a game crash followed by an immediate restart. If the scope already exists, the start
+  now uses a unique name.
+
 ## [0.51] - 2026-12-09
 
 ### Fixed

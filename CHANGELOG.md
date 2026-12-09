@@ -1,3 +1,11 @@
+## [0.52] - 2026-12-09
+
+### Behoben
+- Start scheiterte an einer alten systemd-Scope mit gleichem Namen („Unit … was already loaded"):
+  der Server lief dann ohne Scope im Web-Dienst und wurde bei jedem Web-Neustart mitgerissen –
+  in der Anzeige sah das wie ein Spielabsturz mit sofortigem Neustart aus. Existiert die Scope
+  schon, weicht der Start jetzt auf einen eindeutigen Namen aus.
+
 ## [0.51] - 2026-12-09
 
 ### Behoben
