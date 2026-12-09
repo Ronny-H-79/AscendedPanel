@@ -1,3 +1,10 @@
+## [0.51] - 2026-12-09
+
+### Behoben
+- Absturzbericht: `journalctl -k` ist fuer den Panel-Benutzer gesperrt und lieferte nur „No entries"
+  samt Rechte-Hinweis. Jetzt wird zuerst `dmesg` gelesen (dmesg_restrict=0), journalctl nur als
+  Rueckfall.
+
 ## [0.50] - 2026-12-09
 
 ### Neu

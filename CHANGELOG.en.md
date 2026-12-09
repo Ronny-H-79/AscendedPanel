@@ -1,3 +1,9 @@
+## [0.51] - 2026-12-09
+
+### Fixed
+- Crash report: `journalctl -k` is not readable for the panel user and only returned "No entries"
+  with a permission hint. `dmesg` is read first now (dmesg_restrict=0), journalctl only as fallback.
+
 ## [0.50] - 2026-12-09
 
 ### Added

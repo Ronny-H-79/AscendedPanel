@@ -71,8 +71,10 @@ def bericht(inst: Instance, grund: str, pid: int | None = None) -> str:
         _lauf(["free", "-m"]) or "(nicht lesbar)",
         "",
         "--- Kernel, letzte 2 Minuten ---",
-        _letzte(30, _lauf(["journalctl", "-k", "--since", "-2 min", "--no-pager"])
-                or _lauf(["dmesg", "--ctime"])) or "(nicht lesbar, Rechte?)",
+        # dmesg zuerst: journalctl -k ist fuer den Panel-Benutzer meist gesperrt und liefert
+        # dann nur den Hinweis "No entries" samt Rechte-Tipp.
+        _letzte(30, _lauf(["dmesg", "--ctime"]) or _lauf(["journalctl", "-k", "--since", "-2 min", "--no-pager"]))
+        or "(nicht lesbar, Rechte?)",
         "",
         "--- Server-Log, letzte 60 Zeilen ---",
         "\n".join(runner.tail(inst.log_path, 60)) or "(kein Log)",
