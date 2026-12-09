@@ -9,6 +9,7 @@ import re
 import secrets
 import socket
 import ssl
+import subprocess
 import threading
 import time
 import urllib.parse
@@ -710,6 +711,16 @@ function spark(cv, a, b, amax, bmax){
   line(b, bmax, 'rgba(120,170,255,.55)');
   line(a, amax, 'rgba(37,230,164,.95)');
 }
+// Karten-Badge: Prozess allein reicht nicht - ein laufender Server ohne offenen
+// Spielport ist fuer Spieler nicht erreichbar (Absturzschleife, haengender Start).
+function kBadge(i){
+  const lauf=['stop','stopping','install','update'];
+  if(lauf.includes(i.action)) return ['warn',{stop:L['status.stopping'],stopping:L['status.stopping'],install:L['status.installing'],update:L['status.updating']}[i.action]];
+  if(!i.running) return ['off',L['status.off']];
+  if(!i.ready) return ['warn',L['status.starting']];
+  if(i.port===false) return ['warn',(L['status.noport']||'KEIN PORT')];
+  return ['on',L['status.running']];
+}
 async function load(){
   if(window.__pressed){ setTimeout(load, 400); return; }   // Klick laeuft noch
   const list=JSON.parse(await api('/api/instances'));
@@ -726,7 +737,7 @@ async function load(){
       <div class="cardgrid"><div class="cardmain">
       <div class="row" style="justify-content:space-between">
         <h3>${i.name}</h3>
-        <span class="badge ${['stop','stopping','install','update'].includes(i.action)?'warn':(i.running?(i.ready?'on':'warn'):'off')}">${['stop','stopping','install','update'].includes(i.action)?({stop:L['status.stopping'],stopping:L['status.stopping'],install:L['status.installing'],update:L['status.updating']}[i.action]):(i.running?(i.ready?L['status.running']:L['status.starting']):L['status.off'])}</span>
+        <span class="badge ${kBadge(i)[0]}">${kBadge(i)[1]}</span>
       </div>
       ${(()=>{
         // Laufende Aktion als Hinweiszeile (Update, Installation, Neustart ...):
@@ -2826,6 +2837,25 @@ def _uebersetzte_settings(inst) -> list:
     return felder
 
 
+def _offene_ports() -> set[int]:
+    """Alle lokal gebundenen UDP-Ports in einem Aufruf - fuer die Karten-Anzeige.
+
+    Ein laufender Prozess ohne offenen Spielport ist fuer Spieler nicht erreichbar;
+    die Karte soll das zeigen (Absturzschleife, haengender Start).
+    """
+    try:
+        aus = subprocess.run(["ss", "-ulpn"], capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.SubprocessError):
+        return set()                      # ohne ss lieber nichts behaupten
+    ports: set[int] = set()
+    for zeile in aus.splitlines()[1:]:
+        for teil in zeile.split():
+            rest = teil.rsplit(":", 1)
+            if len(rest) == 2 and rest[1].isdigit():
+                ports.add(int(rest[1]))
+    return ports
+
+
 def _translate_hits(data: dict, field: str, limit: int = 24) -> dict:
     """Beschreibungen uebersetzen und lesbar umbrechen (gilt fuer alle Anbieter)."""
     treffer = data.get("results") or []
@@ -3030,6 +3060,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/api/instances":
             out = []
+            offene_ports = _offene_ports()      # ein ss-Aufruf fuer alle Karten
             for name in registry.names():
                 obj = registry.load(name)
                 if obj:
@@ -3058,6 +3089,9 @@ class Handler(BaseHTTPRequestHandler):
                     except Exception:  # noqa: BLE001 - Anzeige darf nie brechen
                         row["api_version"] = ""
                         row["api_update"] = None
+                    # Offener Spielport: unterscheidet "laeuft" von "laeuft, ist aber
+                    # fuer Spieler nicht erreichbar" (Absturzschleife, haengender Start).
+                    row["port"] = obj.port in offene_ports
                     out.append(row)
             # Gestoppte Instanzen ans Ende: laufende (auch startende/aktualisierende)
             # zuerst, Aus-Server unten. sort() ist stabil, die Registry-Reihenfolge

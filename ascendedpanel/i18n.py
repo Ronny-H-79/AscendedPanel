@@ -65,6 +65,7 @@ T: dict[str, dict[str, str]] = {
     "status.running": {"de": "LÄUFT", "en": "RUNNING"},
     "status.starting": {"de": "STARTET", "en": "STARTING"},
     "status.off": {"de": "AUS", "en": "STOPPED"},
+    "status.noport": {"de": "KEIN PORT", "en": "NO PORT"},
     "status.ready": {"de": "BEREIT", "en": "READY"},
     # laufende Aktionen auf der Karte (Update, Installation, Neustart ...)
     "status.updating": {"de": "UPDATE LÄUFT", "en": "UPDATING"},

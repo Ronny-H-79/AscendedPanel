@@ -1,3 +1,12 @@
+## [0.50] - 2026-12-09
+
+### Added
+- Card badge **NO PORT**: if the process runs but the game port is not open, the card now shows this
+  in orange. Previously a crash loop showed "RUNNING" although no player could join.
+
+### Changed
+- `/api/instances` reports `port` (open yes/no) per instance - all ports are read in a single `ss` call.
+
 ## [0.49] - 2026-12-09
 
 ### Fixed

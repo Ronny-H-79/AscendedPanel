@@ -1,3 +1,14 @@
+## [0.50] - 2026-12-09
+
+### Neu
+- Karten-Badge **KEIN PORT**: laeuft der Prozess, der Spielport ist aber nicht offen, zeigt die
+  Karte das jetzt orange an. Vorher stand bei einer Absturzschleife „LÄUFT", obwohl kein Spieler
+  beitreten konnte.
+
+### Geändert
+- `/api/instances` liefert je Instanz `port` (offen ja/nein) - alle Ports werden in einem `ss`-Aufruf
+  gelesen.
+
 ## [0.49] - 2026-12-09
 
 ### Behoben
