@@ -3057,6 +3057,10 @@ class Handler(BaseHTTPRequestHandler):
                         row["api_version"] = ""
                         row["api_update"] = None
                     out.append(row)
+            # Gestoppte Instanzen ans Ende: laufende (auch startende/aktualisierende)
+            # zuerst, Aus-Server unten. sort() ist stabil, die Registry-Reihenfolge
+            # bleibt innerhalb der beiden Gruppen erhalten.
+            out.sort(key=lambda r: 0 if r.get("running") else 1)
             self._json(out)
             return
 

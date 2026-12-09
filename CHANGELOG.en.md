@@ -1,3 +1,9 @@
+## [0.47] - 2026-12-08
+
+### Changed
+- Dashboard: stopped instances now come last, running servers (including starting and updating ones)
+  first. Within each group the order in which they were created is kept.
+
 ## [0.46] - 2026-12-08
 
 ### Fixed

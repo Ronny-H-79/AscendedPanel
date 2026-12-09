@@ -1,3 +1,9 @@
+## [0.47] - 2026-12-08
+
+### Geändert
+- Startseite: gestoppte Instanzen stehen jetzt am Ende der Liste, laufende Server (auch startende
+  und aktualisierende) oben. Innerhalb der beiden Gruppen bleibt die angelegte Reihenfolge erhalten.
+
 ## [0.46] - 2026-12-08
 
 ### Behoben
