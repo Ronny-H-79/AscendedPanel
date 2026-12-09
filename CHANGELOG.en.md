@@ -1,3 +1,14 @@
+## [0.48] - 2026-12-09
+
+### Added
+- Crash report: when a server disappears without saying goodbye, the supervisor now writes
+  `.ascendedpanel-crash-<time>.log` into the instance directory - kernel log of the last two minutes,
+  memory state, the last 60 server and 20 console lines and any core files present. The last five
+  reports per instance are kept.
+
+### Changed
+- The crash notification names the report path, so the cause no longer has to be guessed.
+
 ## [0.47] - 2026-12-08
 
 ### Changed

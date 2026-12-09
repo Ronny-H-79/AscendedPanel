@@ -1,3 +1,14 @@
+## [0.48] - 2026-12-09
+
+### Neu
+- Absturzbericht: verschwindet ein Server ohne Abschied, schreibt der Supervisor jetzt eine Datei
+  `.ascendedpanel-crash-<Zeit>.log` ins Instanzverzeichnis - mit Kernel-Log der letzten zwei Minuten,
+  Speicherlage, den letzten 60 Server- und 20 Konsolenzeilen und vorhandenen Core-Dateien. Je Instanz
+  bleiben die letzten fuenf Berichte.
+
+### Geändert
+- Die Absturzmeldung nennt den Pfad des Berichts, damit die Ursache nicht mehr geraten werden muss.
+
 ## [0.47] - 2026-12-08
 
 ### Geändert

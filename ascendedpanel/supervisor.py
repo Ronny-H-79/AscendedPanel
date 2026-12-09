@@ -7,8 +7,8 @@ import subprocess
 import time
 from datetime import datetime
 
+from . import crashlog, runner
 from . import notify as notify_mod
-from . import runner
 from .instance import Instance
 
 
@@ -382,9 +382,21 @@ class Supervisor:
                     notify(self.inst, "start fehlgeschlagen: %s" % exc)
                 return
             tail = runner.tail(self.inst.log_path, 12)
+            # Beweise sichern, bevor neu gestartet wird (Kernel-Log, Speicher, Logs, Cores).
+            bericht = ""
+            try:
+                bericht = crashlog.bericht(self.inst, "Prozess weg (Absturz)",
+                                           runner.read_pid(self.inst))
+            except Exception:               # noqa: BLE001 - Bericht darf den Neustart nie blocken
+                bericht = ""
+            felder = {"Letzte Logzeilen": "\n".join(x[-90:] for x in tail[-4:])}
+            if bericht:
+                felder["Absturzbericht"] = bericht
             notify_event(self.inst, "Server abgestuerzt",
                          "Der Prozess ist ohne Abschied verschwunden. Neustart laeuft.",
-                         "crash", {"Letzte Logzeilen": "\n".join(x[-90:] for x in tail[-4:])})
+                         "crash", felder)
+            if bericht:
+                notify(self.inst, "Absturzbericht gesichert: %s" % bericht)
             self.restart("Prozess weg (Absturz)")
             return
         if self.state.get("stop_notified"):
