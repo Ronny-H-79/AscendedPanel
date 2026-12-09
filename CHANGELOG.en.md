@@ -1,3 +1,9 @@
+## [0.53] - 2026-12-09
+
+### Added
+- Map **Dragontopia** (`Dragontopia_WP`) in the instance map list. Official expansion map, no mod
+  entry needed - the map data arrives with the server update; players need the expansion.
+
 ## [0.52] - 2026-12-09
 
 ### Fixed

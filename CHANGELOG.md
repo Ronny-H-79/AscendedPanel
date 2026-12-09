@@ -1,3 +1,9 @@
+## [0.53] - 2026-12-09
+
+### Neu
+- Karte **Dragontopia** (`Dragontopia_WP`) in der Instanz-Auswahl. Offizielle Erweiterungskarte, kein
+  Mod-Eintrag noetig - die Kartendaten kommen mit dem Server-Update; Spieler brauchen die Erweiterung.
+
 ## [0.52] - 2026-12-09
 
 ### Behoben

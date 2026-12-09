@@ -20,6 +20,7 @@ MAPS = [
     ("Valguero_WP", "Valguero"),
     ("LostColony_WP", "Lost Colony"),
     ("Genesis_WP", "Genesis"),
+    ("Dragontopia_WP", "Dragontopia"),
 ]
 
 
