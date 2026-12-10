@@ -1,3 +1,9 @@
+## [0.55] - 2026-12-10
+
+### Geaendert
+- Instanzkarten alle gleich breit (kein `span 2` fuer laufende Server mehr), damit bei 1920 px
+  sechs Instanzen nebeneinander passen (je ~300 px).
+
 ## [0.54] - 2026-12-10
 
 ### Geaendert

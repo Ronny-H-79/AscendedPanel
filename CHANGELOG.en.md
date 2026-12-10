@@ -1,3 +1,9 @@
+## [0.55] - 2026-12-10
+
+### Changed
+- Instance cards are all the same width now (no `span 2` for running servers), so six instances
+  fit side by side on 1920 px (~300 px each).
+
 ## [0.54] - 2026-12-10
 
 ### Changed
