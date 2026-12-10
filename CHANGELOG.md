@@ -1,3 +1,10 @@
+## [0.54] - 2026-12-10
+
+### Geaendert
+- Ansicht auf den Stand vor drei Wochen zurueckgesetzt: laufende Server belegen ab 900 px wieder
+  zwei Rasterspalten, gestoppte eine (`auto-fill`, min. 300 px). Das Panel-Raster und der Hinweis
+  oben rechts entsprechen damit wieder der Alt-Version.
+
 ## [0.53] - 2026-12-09
 
 ### Neu

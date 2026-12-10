@@ -1,3 +1,10 @@
+## [0.54] - 2026-12-10
+
+### Changed
+- View restored to the state from three weeks ago: running servers span two grid columns from
+  900 px again, stopped ones a single column (`auto-fill`, min. 300 px). Panel grid and the
+  top-right notice match the earlier version again.
+
 ## [0.53] - 2026-12-09
 
 ### Added
