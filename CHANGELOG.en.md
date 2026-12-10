@@ -1,3 +1,9 @@
+## [0.56] - 2026-12-10
+
+### Changed
+- Tighter card grid (280 px minimum, 12 px gap/padding): six instances fit side by side on
+  1920 px. Previously the large inner padding left room for only five columns.
+
 ## [0.55] - 2026-12-10
 
 ### Changed

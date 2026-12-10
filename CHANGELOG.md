@@ -1,3 +1,9 @@
+## [0.56] - 2026-12-10
+
+### Geaendert
+- Kartenraster enger (Mindestbreite 280 px, Abstand/Innenabstand 12 px): sechs Instanzen passen
+  bei 1920 px nebeneinander. Vorher blieben wegen des grossen Innenabstands nur fuenf Spalten.
+
 ## [0.55] - 2026-12-10
 
 ### Geaendert
