@@ -370,6 +370,7 @@ T: dict[str, dict[str, str]] = {
     "self.build_only": {"de": "gleiche Version, nur ein neuer Build - kein Update nötig",
                         "en": "same version, only a new build - no update needed"},
     "self.changelog": {"de": "Changelog", "en": "Changelog"},
+    "dash.running_of": {"de": "laufend von", "en": "running of"},
     "dash.stop_all": {"de": "Alle stoppen", "en": "Stop all"},
     "dash.stop_all_ask": {"de": "Alle laufenden Server speichern und stoppen?", "en": "Save and stop all running servers?"},
     "dash.stop_all_done": {"de": "Server werden gestoppt:", "en": "Stopping servers:"},

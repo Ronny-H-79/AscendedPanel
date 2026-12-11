@@ -1,3 +1,9 @@
+## [0.58] - 2026-12-10
+
+### Geaendert
+- Der Knopf "Alle stoppen" sitzt jetzt **zwischen den Panels und den Instanzkarten** statt in der
+  Kopfzeile. Links daneben steht die Belegung ("3 laufend von 13").
+
 ## [0.57] - 2026-12-10
 
 ### Neu

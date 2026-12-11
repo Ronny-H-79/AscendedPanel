@@ -1,3 +1,9 @@
+## [0.58] - 2026-12-10
+
+### Changed
+- The "Stop all" button now sits **between the panels and the instance cards** instead of in the
+  header. To its left the counter shows how many are running ("3 running of 13").
+
 ## [0.57] - 2026-12-10
 
 ### Added

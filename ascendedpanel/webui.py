@@ -311,6 +311,11 @@ padding:6px 0;border-top:1px solid #12241f}
 .setrow input[type=text],.setrow input[type=number]{margin:0}
 .setrow .bool{display:flex;justify-content:flex-end}
 .setrow input[type=checkbox]{width:auto;transform:scale(1.25);margin:0}
+/* Leiste zwischen Hinweis-Panels und Instanzkarten: Zaehler links, "Alle stoppen" rechts */
+.cardbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 24px;margin:2px 0 -4px}
+.cardbar button{padding:4px 10px;font-size:11px}
+@media (max-width:720px){.cardbar{padding:0 10px;margin:6px 0 0}}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding:12px 12px 12px}
 .cardgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 .cardmain{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -630,8 +635,6 @@ DASH = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
   <button onclick="noahUpdate()" id="verbtn" style="padding:2px 8px">AscendedPanel</button>
   <button onclick="openChangelog()" id="clogbtn" style="padding:2px 8px"
     data-t="self.changelog" title="Changelog">Changelog</button>
-  <button onclick="stopAll()" id="stopallbtn" style="padding:2px 8px"
-    data-t="dash.stop_all" title="Alle laufenden Server speichern und stoppen">Alle stoppen</button>
   <button onclick="restartPanel()" id="rstpbtn" style="padding:2px 8px"
     data-t="self.restart" title="Panel neu starten">Panel Neustart</button>
   <button onclick="openReport()" id="repbtn" style="padding:2px 8px;display:none"
@@ -659,6 +662,11 @@ DASH = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
     </div>
   </section>
 </main>
+<div class="cardbar">
+  <span class="meta" id="cardcount"></span>
+  <button onclick="stopAll()" id="stopallbtn"
+    data-t="dash.stop_all" title="Alle laufenden Server speichern und stoppen">Alle stoppen</button>
+</div>
 <div class="cards" id="cards"></div>
 <script>""" + BG_JS + """
 const L=__LANGJSON__;
@@ -734,6 +742,9 @@ async function load(){
     if(!s || _now-l.ts>25000 || s.action) delete window.LOCAL_ACT[n];
   });
   document.getElementById('cnt').textContent=list.length+' '+L[list.length===1?'dash.instance_single':'dash.instances'];
+  const laufend=list.filter(x=>x.running).length;
+  const cc=document.getElementById('cardcount');
+  if(cc) cc.textContent=laufend+' '+L['dash.running_of']+' '+list.length;
   document.getElementById('cards').innerHTML=list.map(i=>`
     <div class="card${i.running?' running':''}">
       ${i.map_image?`<div class="bgimg" style="background-image:url('${i.map_image}?token=${encodeURIComponent(T)}')"></div>`:''}
