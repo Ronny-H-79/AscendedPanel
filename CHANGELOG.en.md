@@ -1,3 +1,9 @@
+## [0.59] - 2026-12-10
+
+### Changed
+- The bar with the counter and "Stop all" is now **centred** between panels and cards
+  (before: counter left, button on the far right).
+
 ## [0.58] - 2026-12-10
 
 ### Changed

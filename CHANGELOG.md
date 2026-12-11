@@ -1,3 +1,9 @@
+## [0.59] - 2026-12-10
+
+### Geaendert
+- Die Leiste mit Zaehler und "Alle stoppen" steht jetzt **mittig** zwischen Panels und Karten
+  (vorher Zaehler links, Knopf rechts aussen).
+
 ## [0.58] - 2026-12-10
 
 ### Geaendert

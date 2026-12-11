@@ -312,7 +312,7 @@ padding:6px 0;border-top:1px solid #12241f}
 .setrow .bool{display:flex;justify-content:flex-end}
 .setrow input[type=checkbox]{width:auto;transform:scale(1.25);margin:0}
 /* Leiste zwischen Hinweis-Panels und Instanzkarten: Zaehler links, "Alle stoppen" rechts */
-.cardbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+.cardbar{display:flex;align-items:center;justify-content:center;gap:12px;
   padding:0 24px;margin:2px 0 -4px}
 .cardbar button{padding:4px 10px;font-size:11px}
 @media (max-width:720px){.cardbar{padding:0 10px;margin:6px 0 0}}
