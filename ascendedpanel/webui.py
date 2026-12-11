@@ -1204,26 +1204,46 @@ INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
   <section class="tab tab-overview on wide" id="updsec"><h2 data-t="updh.title">Update-Verlauf</h2>
     <div class="meta" data-t="updh.hint">Wann zuletzt aktualisiert wurde, welcher Build vorher und
       nachher installiert war und das Ergebnis. Die vollstaendige SteamCMD-Ausgabe steht darunter.</div>
+    <div class="meta" id="updstate"></div>
     <pre id="updhist" style="margin:8px 0 0;max-height:180px;overflow:auto">…</pre>
-    <details style="margin-top:8px"><summary class="meta" data-t="updh.last">Letzte Update-Ausgabe</summary>
+    <details style="margin-top:8px" id="upddet"><summary class="meta" data-t="updh.last">Letzte Update-Ausgabe</summary>
       <pre id="updlog" style="margin:4px 0 0;max-height:240px;overflow:auto">…</pre>
     </details>
     <script>
     (function(){
       var q=new URLSearchParams(location.search);
-      var tok=q.get('token')||'';
+      var tok=encodeURIComponent(q.get('token')||'');
       var teile=location.pathname.split('/');
-      var name=teile.length>2?decodeURIComponent(teile[2]):'';
+      var name=encodeURIComponent(teile.length>2?decodeURIComponent(teile[2]):'');
+      var NL=String.fromCharCode(10);
       var h=document.getElementById('updhist'), l=document.getElementById('updlog');
-      fetch('/api/update/history?token='+encodeURIComponent(tok)+'&name='+encodeURIComponent(name))
-        .then(function(r){ return r.json(); })
-        .then(function(d){
-          var e=(d&&d.eintraege)||[], g=(d&&d.log)||[];
-          var NL=String.fromCharCode(10);
-          if(h) h.textContent = e.length? e.join(NL) : 'Noch kein Update protokolliert.';
-          if(l) l.textContent = g.length? g.join(NL) : '—';
-        })
-        .catch(function(){ if(h) h.textContent='—'; });
+      var st=document.getElementById('updstate'), det=document.getElementById('upddet');
+      var basis='/api/update/history?token='+tok+'&name='+name;
+      var lauf='/api/update/progress?token='+tok+'&name='+name;
+      var warLaufend=false;
+      function setz(t){ if(st) st.textContent=t; }
+      function tick(){
+        if(document.visibilityState && document.visibilityState!=='visible') return;
+        fetch(lauf).then(function(r){ return r.json(); }).then(function(p){
+          var aktiv=!!(p&&p.active);
+          if(aktiv){
+            warLaufend=true;
+            setz('● Update laeuft - Ausgabe folgt live');
+            if(det) det.open=true;
+            if(l&&p.log&&p.log.length) l.textContent=p.log.join(NL);
+          } else {
+            setz(warLaufend?'● Update beendet':'');
+            if(warLaufend) warLaufend=false;
+          }
+          fetch(basis).then(function(r){ return r.json(); }).then(function(d){
+            var e=(d&&d.eintraege)||[], g=(d&&d.log)||[];
+            if(h) h.textContent = e.length? e.join(NL) : 'Noch kein Update protokolliert.';
+            if(l&&!aktiv&&g.length) l.textContent=g.join(NL);
+          }).catch(function(){});
+        }).catch(function(){ if(h&&h.textContent==='…') h.textContent='—'; });
+      }
+      tick();
+      setInterval(tick, 3000);
     })();
     </script>
   </section>
@@ -3122,8 +3142,7 @@ class Handler(BaseHTTPRequestHandler):
                     # laufenden Update nur "AUS".
                     if obj.name in INSTALLS:
                         row["action"] = "install"
-                    elif (runner.UPDATE_STATE.get("name") == obj.name
-                          and runner.UPDATE_STATE.get("running")):
+                    elif os.path.exists(runner.update_lock_path(obj)):
                         row["action"] = "update"
                     elif obj.name in getattr(runner, "STOP_STATE", {}):
                         # Server faehrt herunter: Prozess lebt noch, ist aber nicht mehr
@@ -3180,7 +3199,9 @@ class Handler(BaseHTTPRequestHandler):
             log = runner.update_log_path(inst_p) if inst_p else ""
             lines = runner.tail(log, 40) if log and os.path.exists(log) else []
             state["log"] = lines
-            state["active"] = bool(state.get("running"))
+            lock = runner.update_lock_path(inst_p) if inst_p else ""
+            state["active"] = bool(lock and os.path.exists(lock))
+            state["running"] = state["active"]
             self._json(state)
             return
 
@@ -3237,8 +3258,7 @@ class Handler(BaseHTTPRequestHandler):
                 _st["action"] = "stopping"
             elif inst.name in INSTALLS:
                 _st["action"] = "install"
-            elif (runner.UPDATE_STATE.get("name") == inst.name
-                  and runner.UPDATE_STATE.get("running")):
+            elif os.path.exists(runner.update_lock_path(inst)):
                 _st["action"] = "update"
             else:
                 _st["action"] = ACTIONS.get(inst.name, "")

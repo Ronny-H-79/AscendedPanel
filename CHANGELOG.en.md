@@ -1,3 +1,14 @@
+## [0.61] - 2026-12-10
+
+### Added
+- The update history is **live**: the section polls every 3 s (only while the tab is visible),
+  shows "Update laeuft" while one runs and streams the SteamCMD output along.
+
+### Fixed
+- "UPDATING" stuck although nothing ran: the state came from a process flag. Now the file
+  `<instance>/.update.lock`, created by `runner.update()` and removed in its finally, decides -
+  so the display is correct for scheduled and command-line updates too.
+
 ## [0.60] - 2026-12-10
 
 ### Added
