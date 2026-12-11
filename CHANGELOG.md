@@ -1,3 +1,9 @@
+## [0.63] - 2026-12-10
+
+### Neu
+- Die SteamCMD-Ausgabe **scrollt mit**: neuer Haken "mitlaufen" springt automatisch ans Ende,
+  solange man nicht selbst hochscrollt (dann schaltet er sich ab, damit man lesen kann).
+
 ## [0.62] - 2026-12-10
 
 ### Geaendert

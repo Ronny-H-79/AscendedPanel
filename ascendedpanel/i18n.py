@@ -373,6 +373,7 @@ T: dict[str, dict[str, str]] = {
     "updh.title": {"de": "Update-Verlauf", "en": "Update history"},
     "updh.hint": {"de": "Wann zuletzt aktualisiert wurde, welcher Build vorher und nachher installiert war und das Ergebnis. Die vollstaendige SteamCMD-Ausgabe steht darunter.", "en": "When the last update ran, which build was installed before and after, and the result. The full SteamCMD output is below."},
     "updh.last": {"de": "Letzte Update-Ausgabe", "en": "Last update output"},
+    "updh.follow": {"de": "mitlaufen (automatisch ans Ende springen)", "en": "follow (jump to the end automatically)"},
     "dash.running_of": {"de": "laufend von", "en": "running of"},
     "dash.stop_all": {"de": "Alle stoppen", "en": "Stop all"},
     "dash.stop_all_ask": {"de": "Alle laufenden Server speichern und stoppen?", "en": "Save and stop all running servers?"},
