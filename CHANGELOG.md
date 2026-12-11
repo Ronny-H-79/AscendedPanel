@@ -1,3 +1,9 @@
+## [0.62] - 2026-12-10
+
+### Geaendert
+- Statuszeile ueber dem Verlauf: "Update beendet" bleibt 30 Sekunden stehen, statt beim
+  naechsten Abruf zu verschwinden - so ist der Abschluss auch sichtbar, wenn man kurz wegschaut.
+
 ## [0.61] - 2026-12-10
 
 ### Neu

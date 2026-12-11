@@ -1220,7 +1220,7 @@ INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
       var st=document.getElementById('updstate'), det=document.getElementById('upddet');
       var basis='/api/update/history?token='+tok+'&name='+name;
       var lauf='/api/update/progress?token='+tok+'&name='+name;
-      var warLaufend=false;
+      var warLaufend=false, endeZeit=0;
       function setz(t){ if(st) st.textContent=t; }
       function tick(){
         if(document.visibilityState && document.visibilityState!=='visible') return;
@@ -1232,8 +1232,9 @@ INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
             if(det) det.open=true;
             if(l&&p.log&&p.log.length) l.textContent=p.log.join(NL);
           } else {
-            setz(warLaufend?'● Update beendet':'');
-            if(warLaufend) warLaufend=false;
+          if(warLaufend){ warLaufend=false; endeZeit=Date.now(); }
+          if(endeZeit && Date.now()-endeZeit < 30000) setz('● Update beendet');
+          else if(!endeZeit) setz('');
           }
           fetch(basis).then(function(r){ return r.json(); }).then(function(d){
             var e=(d&&d.eintraege)||[], g=(d&&d.log)||[];

@@ -1,3 +1,9 @@
+## [0.62] - 2026-12-10
+
+### Changed
+- Status line above the history: "Update beendet" stays for 30 seconds instead of vanishing on the
+  next poll, so the finish is visible even if you look away briefly.
+
 ## [0.61] - 2026-12-10
 
 ### Added
