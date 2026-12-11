@@ -1201,6 +1201,33 @@ INST = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
     </div>
   </section>
 
+  <section class="tab tab-overview on wide" id="updsec"><h2 data-t="updh.title">Update-Verlauf</h2>
+    <div class="meta" data-t="updh.hint">Wann zuletzt aktualisiert wurde, welcher Build vorher und
+      nachher installiert war und das Ergebnis. Die vollstaendige SteamCMD-Ausgabe steht darunter.</div>
+    <pre id="updhist" style="margin:8px 0 0;max-height:180px;overflow:auto">…</pre>
+    <details style="margin-top:8px"><summary class="meta" data-t="updh.last">Letzte Update-Ausgabe</summary>
+      <pre id="updlog" style="margin:4px 0 0;max-height:240px;overflow:auto">…</pre>
+    </details>
+    <script>
+    (function(){
+      var q=new URLSearchParams(location.search);
+      var tok=q.get('token')||'';
+      var teile=location.pathname.split('/');
+      var name=teile.length>2?decodeURIComponent(teile[2]):'';
+      var h=document.getElementById('updhist'), l=document.getElementById('updlog');
+      fetch('/api/update/history?token='+encodeURIComponent(tok)+'&name='+encodeURIComponent(name))
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          var e=(d&&d.eintraege)||[], g=(d&&d.log)||[];
+          var NL=String.fromCharCode(10);
+          if(h) h.textContent = e.length? e.join(NL) : 'Noch kein Update protokolliert.';
+          if(l) l.textContent = g.length? g.join(NL) : '—';
+        })
+        .catch(function(){ if(h) h.textContent='—'; });
+    })();
+    </script>
+  </section>
+
   <section class="tab tab-overview on wide" id="logsec"><h2 data-t="inst.log">Server-Log</h2><pre id="log">…</pre></section>
 
   <section class="tab tab-overview on"><h2 data-t="inst.commands">Befehle</h2>
@@ -3137,6 +3164,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/mods/suggest":
             self._json(_translate_hits(modlib.suggest(q.get("q", [""])[0]), "summary", limit=8))
+            return
+        if path == "/api/update/history":
+            inst_h = self._inst(q)
+            if not inst_h:
+                self._json({"eintraege": [], "log": []})
+                return
+            pfad = runner.update_log_path(inst_h)
+            self._json({"eintraege": runner.update_history(inst_h, 30),
+                        "log": runner.tail(pfad, 25) if os.path.exists(pfad) else []})
             return
         if path == "/api/update/progress":
             inst_p = self._inst(q)

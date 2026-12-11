@@ -1,3 +1,12 @@
+## [0.60] - 2026-12-10
+
+### Added
+- **Update history** in the instance overview (above the server log): one line per update with
+  timestamp, build before, result (rc) and build after, "(neu)" when it changed; the last SteamCMD
+  output collapsible below.
+- Record in `<instance>/.update-history.log` (last 400 lines), written by `runner.update()` -
+  scheduled updates included. New endpoint `/api/update/history`.
+
 ## [0.59] - 2026-12-10
 
 ### Changed

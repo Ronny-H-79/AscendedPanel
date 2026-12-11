@@ -1,3 +1,12 @@
+## [0.60] - 2026-12-10
+
+### Neu
+- **Update-Verlauf** in der Instanz-Uebersicht (ueber dem Server-Log): pro Update eine Zeile mit
+  Zeitpunkt, Build vorher, Ergebnis (rc) und Build nachher, "(neu)" bei Aenderung; die letzte
+  SteamCMD-Ausgabe aufklappbar darunter.
+- Protokoll in `<Instanz>/.update-history.log` (letzte 400 Zeilen), gefuellt von `runner.update()` -
+  auch bei automatischen Updates. Neuer Endpunkt `/api/update/history`.
+
 ## [0.59] - 2026-12-10
 
 ### Geaendert
