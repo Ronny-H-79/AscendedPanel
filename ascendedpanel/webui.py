@@ -3154,7 +3154,7 @@ class Handler(BaseHTTPRequestHandler):
                     # laufenden Update nur "AUS".
                     if obj.name in INSTALLS:
                         row["action"] = "install"
-                    elif os.path.exists(runner.update_lock_path(obj)):
+                    elif runner.update_laeuft(obj):
                         row["action"] = "update"
                     elif obj.name in getattr(runner, "STOP_STATE", {}):
                         # Server faehrt herunter: Prozess lebt noch, ist aber nicht mehr
@@ -3211,8 +3211,7 @@ class Handler(BaseHTTPRequestHandler):
             log = runner.update_log_path(inst_p) if inst_p else ""
             lines = runner.tail(log, 40) if log and os.path.exists(log) else []
             state["log"] = lines
-            lock = runner.update_lock_path(inst_p) if inst_p else ""
-            state["active"] = bool(lock and os.path.exists(lock))
+            state["active"] = runner.update_laeuft(inst_p) if inst_p else False
             state["running"] = state["active"]
             self._json(state)
             return
@@ -3270,7 +3269,7 @@ class Handler(BaseHTTPRequestHandler):
                 _st["action"] = "stopping"
             elif inst.name in INSTALLS:
                 _st["action"] = "install"
-            elif os.path.exists(runner.update_lock_path(inst)):
+            elif runner.update_laeuft(inst):
                 _st["action"] = "update"
             else:
                 _st["action"] = ACTIONS.get(inst.name, "")

@@ -1,3 +1,10 @@
+## [0.65] - 2026-12-10
+
+### Behoben
+- "UPDATE LAEUFT" blieb nach einem abgebrochenen Update stehen (Prozess weg, Lock-Datei blieb).
+  Jetzt prueft `runner.update_laeuft()` die PID aus der Lock-Datei; ist der Prozess nicht mehr da,
+  wird die Datei entfernt und im Verlauf eine Zeile "ABBRUCH ... war nicht mehr da" ergaenzt.
+
 ## [0.64] - 2026-12-10
 
 ### Geaendert
