@@ -1,3 +1,14 @@
+## [0.66] - 2026-12-10
+
+### Fixed
+- Update aborted immediately with "Error! App '2430930' state is 0x6 after update job." (rc=8) and
+  nothing seemed to happen in the panel. The cause is a broken Steam state (partially installed per
+  appmanifest). On exactly this error the runner now moves manifest and download remnants to
+  `.update-reparatur-<time>/` and restarts SteamCMD once (it verifies and fetches what is missing).
+
+### Changed
+- The history records the repair step as its own "REPARATUR appmanifest ... beiseitegelegt" line.
+
 ## [0.65] - 2026-12-10
 
 ### Fixed

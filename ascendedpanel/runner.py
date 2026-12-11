@@ -531,6 +531,21 @@ def update_lock_path(inst: Instance) -> str:
     return os.path.join(inst.directory, ".update.lock")
 
 
+def _manifest_zuruecklegen(inst: Instance) -> None:
+    """Kaputten Steam-Zustand (StateFlags 0x6) wegraeumen: Manifest und Download-Rest."""
+    import shutil
+    sa = os.path.join(inst.directory, "steamapps")
+    ablage = os.path.join(inst.directory, ".update-reparatur-%s" % time.strftime("%Y%m%d-%H%M%S"))
+    try:
+        os.makedirs(ablage, exist_ok=True)
+        for name in ("appmanifest_2430930.acf", "downloading"):
+            quelle = os.path.join(sa, name)
+            if os.path.exists(quelle):
+                shutil.move(quelle, os.path.join(ablage, name))
+    except OSError:
+        pass
+
+
 def update_laeuft(inst: Instance) -> bool:
     """Laeuft wirklich ein Update? Die Lock-Datei kann verwaist sein, wenn der Prozess
     (z. B. durch einen Neustart des Web-Dienstes) beendet wurde - dann PID pruefen."""
@@ -601,19 +616,29 @@ def update(inst: Instance, validate: bool = True) -> int:
             lk.write("%d %s\n" % (os.getpid(), time.strftime("%d.%m.%Y %H:%M:%S")))
     except OSError:
         pass
-    try:
-        with open(log, "w", encoding="utf-8", errors="replace") as fh:
+    def _lauf(modus: str) -> int:
+        with open(log, modus, encoding="utf-8", errors="replace") as fh:
             fh.write("steamcmd %s\n" % " ".join(argv[3:]))
             fh.flush()
             proc = subprocess.Popen(argv, cwd=os.path.expanduser("~/steamcmd"),
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             pump_output(proc.stdout, lambda t: (fh.write(t + "\n"), fh.flush()))
-            rc = proc.wait()
-            build_nachher = installed_build(inst)
-            _history_notiz(inst, "%s ENDE rc=%d build=%s%s"
-                           % (time.strftime("%d.%m.%Y %H:%M:%S"), rc, build_nachher or "?",
-                              "" if build_nachher == build_vorher else " (neu)"))
-            return rc
+            return proc.wait()
+
+    try:
+        rc = _lauf("w")
+        if rc == 8 and "state is 0x6" in "".join(tail(log, 20)):
+            # SteamCMD verweigert mit 0x6 (Update noetig + halb installiert), wenn der
+            # appmanifest-Zustand kaputt ist. Manifest beiseitelegen, dann neu verifizieren.
+            _history_notiz(inst, "%s REPARATUR appmanifest_2430930.acf beiseitegelegt"
+                           % time.strftime("%d.%m.%Y %H:%M:%S"))
+            _manifest_zuruecklegen(inst)
+            rc = _lauf("a")
+        build_nachher = installed_build(inst)
+        _history_notiz(inst, "%s ENDE rc=%d build=%s%s"
+                       % (time.strftime("%d.%m.%Y %H:%M:%S"), rc, build_nachher or "?",
+                          "" if build_nachher == build_vorher else " (neu)"))
+        return rc
     finally:
         UPDATE_STATE["running"] = False
         try:
