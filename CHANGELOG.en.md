@@ -1,3 +1,12 @@
+## [0.68] - 2026-12-11
+
+### Changed
+- **Scheduled updates keep stopped maps stopped**: if an instance was not running before its
+  update (e.g. a rotation map that is currently out of rotation), it is updated but not started,
+  and that day's fallback start tasks are skipped for it. Previously the schedule started every
+  due instance, even ones that were intentionally offline. The supervisor log now reports
+  "aktualisiert, bleibt aus (war vorher aus)" or "uebersprungen: war beim Update aus".
+
 ## [0.67] - 2026-12-10
 
 ### Fixed
