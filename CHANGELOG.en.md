@@ -1,3 +1,11 @@
+## [0.57] - 2026-12-10
+
+### Added
+- **"Stop all"** button in the header: stops every running server one after another, including
+  saving (each game saves on stop; running them in parallel would only slow things down). The
+  button asks for confirmation, reports how many servers it is handling and reloads afterwards.
+- New endpoint `/api/stop-all`.
+
 ## [0.56] - 2026-12-10
 
 ### Changed

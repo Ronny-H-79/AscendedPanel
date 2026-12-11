@@ -74,6 +74,7 @@ _POST_ROUTES: dict[str, str] = {
     "/api/snapshot/restore": "_post_snapshots",
     "/api/start": "_post_server",
     "/api/stop": "_post_server",
+    "/api/stop-all": "_post_stop_all",
     "/api/tasks": "_post_schedule",
     "/api/unban": "_post_bans",
     "/api/update": "_post_server",
@@ -629,6 +630,8 @@ DASH = """<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
   <button onclick="noahUpdate()" id="verbtn" style="padding:2px 8px">AscendedPanel</button>
   <button onclick="openChangelog()" id="clogbtn" style="padding:2px 8px"
     data-t="self.changelog" title="Changelog">Changelog</button>
+  <button onclick="stopAll()" id="stopallbtn" style="padding:2px 8px"
+    data-t="dash.stop_all" title="Alle laufenden Server speichern und stoppen">Alle stoppen</button>
   <button onclick="restartPanel()" id="rstpbtn" style="padding:2px 8px"
     data-t="self.restart" title="Panel neu starten">Panel Neustart</button>
   <button onclick="openReport()" id="repbtn" style="padding:2px 8px;display:none"
@@ -998,6 +1001,18 @@ function _mdToHtml(text){
   html=code.map((part,i)=> (i%2) ? '<code>'+part+'</code>' : part).join('');
   html=_links(html);
   return html;
+}
+async function stopAll(){
+  if(!confirm(L['dash.stop_all_ask'])) return;
+  const b=document.getElementById('stopallbtn');
+  if(b){ b.disabled=true; b.textContent='…'; }
+  try{
+    const r=JSON.parse(await api('/api/stop-all',{method:'POST'}));
+    const o=document.getElementById('out');
+    if(o) o.textContent=(L['dash.stop_all_done']||'')+' '+r.laufend;
+  }catch(e){ alert('Fehler beim Stoppen'); }
+  if(b){ b.disabled=false; b.textContent=L['dash.stop_all']; }
+  setTimeout(function(){ location.reload(); }, 4000);
 }
 async function restartPanel(){
   if(!confirm(L['self.restart_ask']||'Panel neu starten?')) return;
@@ -3909,6 +3924,29 @@ class Handler(BaseHTTPRequestHandler):
             self._json(result)
             return
 
+
+    def _post_stop_all(self, path: str, q: dict) -> None:
+        """Alle laufenden Instanzen nacheinander stoppen (mit Speichern)."""
+        # runner.is_running() statt eines Attributs: Instance hat keins.
+        laufend = [i for i in (registry.load(n) for n in registry.names())
+                   if i and runner.is_running(i)]
+
+        def _alle() -> None:
+            # nacheinander: jedes Spiel speichert beim Stoppen, parallel wuerde die Kiste
+            # nur ins Schwitzen kommen und die Saves sich gegenseitig ausbremsen.
+            for inst in laufend:
+                try:
+                    ACTIONS[inst.name] = "stop"
+                    _log_step(inst, "stop angefordert (alle stoppen)")
+                    _log_step(inst, "stop: %s" % runner.stop(inst))
+                except Exception as exc:        # noqa: BLE001 - naechste Instanz weiter
+                    _log_step(inst, "stop fehlgeschlagen: %s" % exc)
+                finally:
+                    ACTIONS.pop(inst.name, None)
+
+        if laufend:
+            threading.Thread(target=_alle, daemon=True).start()
+        self._json({"ok": True, "laufend": len(laufend)})
 
     def _post_server(self, path: str, q: dict) -> None:
         """Start, Stopp, Neustart, Update, RCON, freie Befehle."""

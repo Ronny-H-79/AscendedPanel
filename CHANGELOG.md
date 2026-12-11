@@ -1,3 +1,11 @@
+## [0.57] - 2026-12-10
+
+### Neu
+- Knopf **"Alle stoppen"** in der Kopfzeile: stoppt nacheinander alle laufenden Server inklusive
+  Speichern (jedes Spiel speichert beim Stoppen; parallel wuerde das nur bremsen). Der Knopf
+  fragt vorher nach, zeigt die Anzahl und laedt die Seite danach neu.
+- Neuer Endpunkt `/api/stop-all`.
+
 ## [0.56] - 2026-12-10
 
 ### Geaendert
