@@ -171,11 +171,16 @@ class Supervisor:
         if action == "start":
             if runner.is_running(self.inst):
                 return "laeuft bereits"
+            if runner.was_stopped(self.inst):
+                # gewollt aus (Panel-Stop) - der Zeitplan startet solche Instanzen nie
+                return "uebersprungen: manuell gestoppt"
             if self.state.get("update_stayed_off") == datetime.now().strftime("%Y-%m-%d"):
                 return "uebersprungen: war beim Update aus"
             pid = runner.start(self.inst)
             return "gestartet (PID %d)" % pid
         if action == "restart":
+            if runner.was_stopped(self.inst) and not runner.is_running(self.inst):
+                return "uebersprungen: manuell gestoppt"
             return runner.restart(self.inst, timeout=90)
         if action == "stop":
             runner.mark_stopped(self.inst)

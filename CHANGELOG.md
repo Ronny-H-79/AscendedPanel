@@ -1,3 +1,12 @@
+## [0.69] - 2026-12-12
+
+### Geaendert
+- **Zeitplan respektiert "gewollt aus"**: `start`- und `restart`-Aufgaben fahren keine Instanz mehr
+  hoch, die ueber das Panel gestoppt wurde (Marker `<Instanz>.stopped`) - Log
+  "uebersprungen: manuell gestoppt". Bisher hat der Zeitplan solche Karten trotzdem gestartet
+  (am 12.12. hat so Aberration um 03:26 gestartet). Gilt fuer **alle** Instanzen, nicht nur fuer die,
+  deren Update gerade lief.
+
 ## [0.68] - 2026-12-11
 
 ### Geaendert

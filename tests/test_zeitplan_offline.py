@@ -63,6 +63,32 @@ class ZeitplanOfflineTest(unittest.TestCase):
             msg = self.sup.run_task({"action": "start", "time": "04:08"})
         self.assertIn("laeuft bereits", msg)
 
+    def test_notstart_bei_manuell_gestoppter_instanz(self) -> None:
+        runner_marker = open(self.inst.directory + ".stopped", "w")
+        runner_marker.write("2026-12-12 10:00:00")
+        runner_marker.close()
+        with mock.patch("ascendedpanel.supervisor.runner.is_running", return_value=False), \
+             mock.patch("ascendedpanel.supervisor.runner.start") as start:
+            msg = self.sup.run_task({"action": "start", "time": "04:08"})
+        self.assertIn("manuell gestoppt", msg)
+        start.assert_not_called()
+
+    def test_restart_bei_manuell_gestoppter_instanz(self) -> None:
+        with open(self.inst.directory + ".stopped", "w") as fh:
+            fh.write("2026-12-12 10:00:00")
+        with mock.patch("ascendedpanel.supervisor.runner.is_running", return_value=False), \
+             mock.patch("ascendedpanel.supervisor.runner.restart") as neu:
+            msg = self.sup.run_task({"action": "restart", "time": "04:08"})
+        self.assertIn("manuell gestoppt", msg)
+        neu.assert_not_called()
+
+    def test_restart_startet_sonst(self) -> None:
+        with mock.patch("ascendedpanel.supervisor.runner.is_running", return_value=False), \
+             mock.patch("ascendedpanel.supervisor.runner.restart", return_value="ok") as neu:
+            msg = self.sup.run_task({"action": "restart", "time": "04:08"})
+        self.assertEqual(msg, "ok")
+        neu.assert_called_once()
+
     def test_fehler_wird_gemeldet(self) -> None:
         antwort = {"ok": False, "restart": False, "stayed_off": False,
                    "steps": ["steamcmd exit 8"]}

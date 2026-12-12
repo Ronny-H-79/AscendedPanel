@@ -1,3 +1,11 @@
+## [0.69] - 2026-12-12
+
+### Changed
+- **The schedule honours "wanted off"**: `start` and `restart` tasks no longer bring up an instance
+  that was stopped from the panel (marker `<instance>.stopped`) - log line
+  "uebersprungen: manuell gestoppt". Previously the schedule started such maps anyway (on 2026-12-12
+  this started Aberration at 03:26). Applies to **all** instances, not only the one being updated.
+
 ## [0.68] - 2026-12-11
 
 ### Changed
