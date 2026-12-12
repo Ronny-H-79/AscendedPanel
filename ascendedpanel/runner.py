@@ -319,6 +319,34 @@ def instance_pids(inst: Instance) -> list[int]:
     return pids
 
 
+GAME_EXES = ("ArkAscendedServer.exe", "AsaApiLoader.exe")
+
+
+def game_pid(inst: Instance) -> int | None:
+    """PID des eigentlichen Spielprozesses (nicht des Starter-Wrappers).
+
+    `start.exe` (Proton) bleibt oft stehen, obwohl das Spiel schon weg ist - dann haelt
+    es sogar den Spielport und die Karte wirkt im Panel "online". Nur ein Prozess mit
+    ArkAscendedServer.exe/AsaApiLoader.exe zaehlt deshalb als laufendes Spiel.
+    """
+    own = os.getpid()
+    for pid in instance_pids(inst):
+        if pid == own:
+            continue
+        try:
+            with open("/proc/%d/cmdline" % pid, "rb") as fh:
+                raw = fh.read().replace(b"\0", b" ").decode("utf-8", "replace")
+        except OSError:
+            continue
+        if any(exe in raw for exe in GAME_EXES):
+            return pid
+    return None
+
+
+def game_running(inst: Instance) -> bool:
+    return game_pid(inst) is not None
+
+
 # Laufende Stop-Vorgaenge: Name -> Startzeit. Die Karte zeigt damit "FAHRT HERUNTER",
 # solange der Prozess noch lebt (sonst stand dort bis zum letzten Moment "LAEUFT").
 STOP_STATE: dict[str, float] = {}

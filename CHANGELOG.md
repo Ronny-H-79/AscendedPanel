@@ -1,3 +1,18 @@
+## [0.70] - 2026-12-12
+
+### Neu
+- **Nur ein Supervisor**: `supervise` nimmt beim Start eine Sperre (`~/.config/ascendedpanel/supervisor.lock`).
+  Ein zweiter Prozess beendet sich mit Hinweis, statt dieselben Instanzen doppelt zu betreuen und
+  Zeitplan-Aufgaben doppelt auszufuehren.
+
+### Geaendert
+- **"Laeuft" heisst jetzt: Spielprozess laeuft.** `runner.game_pid()` / `game_running()` pruefen
+  `ArkAscendedServer.exe` bzw. `AsaApiLoader.exe`. Ein verwaister Proton-Starter (`start.exe`) zaehlt
+  nicht mehr als laufender Server - er haelt sonst den Port und die Karte wirkt endlos "online".
+- **Laufzeit** kommt vom Spielprozess statt vom Starter (der zeigte nach einem Absturz weiter Stunden).
+- **Absturz-Erkennung**: lebt der Starter ohne Spielprozess und ist die PID-Datei aelter als
+  `hang_seconds`, behandelt der Supervisor die Instanz als abgestuerzt und startet sie neu.
+
 ## [0.69] - 2026-12-12
 
 ### Geaendert

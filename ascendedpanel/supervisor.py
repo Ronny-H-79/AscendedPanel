@@ -94,6 +94,21 @@ class Supervisor:
         recent = [t for t in self.state["restarts"] if now - t < 3600]
         return len(recent) >= self.inst.max_restarts_per_hour
 
+    def _starter_hing(self) -> bool:
+        """Starter-Prozess lebt, aber kein Spielprozess - nach Ablauf der Schonfrist.
+
+        Die PID-Datei entsteht beim Start; ihr Alter ist damit die Laufzeit des Starters.
+        Innerhalb von `hang_seconds` wird nichts unternommen, weil Wine/Proton beim
+        Hochfahren kurzzeitig nur den Starter zeigt.
+        """
+        if runner.read_pid(self.inst) is None:
+            return False
+        try:
+            alter = time.time() - os.path.getmtime(self.inst.pid_file)
+        except OSError:
+            return False
+        return alter >= max(60, int(self.inst.hang_seconds))
+
     def health(self) -> dict[str, object]:
         pid = runner.read_pid(self.inst)
         alive = pid is not None
@@ -106,6 +121,7 @@ class Supervisor:
             "pid": pid,
             "port": port,
             "ready": runner.server_ready(self.inst) if alive else False,
+            "game": runner.game_running(self.inst),
             "log_grew": grew,
             "log_size": size,
         }
@@ -377,6 +393,12 @@ class Supervisor:
         self._maybe_update_notice()
 
         h = self.health()
+        # Starter lebt, Spiel ist weg (z. B. ArkAscendedServer.exe abgestuerzt, start.exe bleibt):
+        # nach Ablauf der Schonfrist wie ein Absturz behandeln, sonst haelt der verwaiste
+        # Starter den Port und die Karte gilt endlos als "online".
+        if h["alive"] and not h.get("game") and self._starter_hing():
+            notify(self.inst, "Starter laeuft ohne Spielprozess - wird als Absturz behandelt.")
+            h["alive"] = False
         if h["alive"] and not self.state.get("seen_alive"):
             self.state["seen_alive"] = True
             _save_state(self.inst, self.state)

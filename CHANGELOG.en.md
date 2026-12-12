@@ -1,3 +1,18 @@
+## [0.70] - 2026-12-12
+
+### Added
+- **Single supervisor**: `supervise` takes a lock (`~/.config/ascendedpanel/supervisor.lock`). A second
+  process exits with a notice instead of supervising the same instances twice and running schedule
+  tasks twice.
+
+### Changed
+- **"Running" now means the game process runs.** `runner.game_pid()` / `game_running()` look for
+  `ArkAscendedServer.exe` / `AsaApiLoader.exe`. An orphaned Proton starter (`start.exe`) no longer
+  counts as a running server - it keeps the port bound and makes the map look "online" forever.
+- **Uptime** is taken from the game process instead of the starter (which kept counting hours after a crash).
+- **Crash detection**: if the starter lives without a game process and the PID file is older than
+  `hang_seconds`, the supervisor treats the instance as crashed and restarts it.
+
 ## [0.69] - 2026-12-12
 
 ### Changed

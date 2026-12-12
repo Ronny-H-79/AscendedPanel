@@ -163,9 +163,16 @@ def sample(inst: Instance) -> dict:
     ram_mb = sum(info["rss_pages"] for info in infos) * PAGE / (1024 * 1024)
     out["ram_mb"] = int(ram_mb)
     out["ram_gb"] = round(ram_mb / 1024, 2)
-    start = min(info["starttime"] for info in infos)
+    # Laufzeit und "laeuft" nur am echten Spielprozess festmachen: der Proton-Starter
+    # (start.exe) ueberlebt einen Absturz und wuerde sonst Stunden anzeigen.
+    spiel_pid = runner.game_pid(inst)
+    spiel = _proc(spiel_pid) if spiel_pid else None
     boot = _boot_time()
-    out["uptime"] = int(now - (boot + start / HZ)) if boot else 0
+    if spiel and boot:
+        out["uptime"] = int(now - (boot + spiel["starttime"] / HZ))
+    else:
+        out["uptime"] = 0
+    out["game_running"] = bool(spiel)
 
     count, names = players_cached(inst)
     out["players"] = count
